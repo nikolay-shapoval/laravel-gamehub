@@ -1,0 +1,63 @@
+{
+    "name": "nikolay-shapoval/laravel-gamehub",
+    "description": "Gamehub package",
+    "license": "proprietary",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Nikolay Shapoval",
+            "email": "nshapoval@dbd.net"
+        }
+    ],
+    "homepage": "https://github.com/nikolay-shapoval",
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "playbetr/game-center": "^3.0"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.3",
+        "laravel-json-api/testing": "^2.1",
+        "nunomaduro/collision": "^7.10",
+        "orchestra/testbench": "^8.13"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Gamebetr\\Gamehub\\": "src/",
+            "Gamebetr\\Gamehub\\Database\\Factories\\": "database/factories"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Gamebetr\\Gamehub\\Tests\\": "tests/",
+            "Playbetr\\GameCenter\\Database\\Factories\\": "vendor/playbetr/game-center/database/factories",
+            "Playbetr\\GameCenter\\Tests\\": "vendor/playbetr/game-center/tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        },
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "extra": {
+        "dbdci": {
+            "push-releases-to": "dbd-net/app-gamecenter"
+        },
+        "laravel": {
+            "providers": [
+                "Gamebetr\\Gamehub\\Providers\\GamehubServiceProvider",
+                "Gamebetr\\Gamehub\\Providers\\GamehubEventServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/testbench package:test --parallel"
+    }
+}
